@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+/backend/package-lock.json
+
+# Build outputs
+dist/
+target/
+*.class
+
+# Logs and runtime files
+*.log
+*.out
+*.err
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment overrides
+.env
+.env.*
+!.env.example

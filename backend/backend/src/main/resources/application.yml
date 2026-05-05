@@ -1,0 +1,47 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: movie-ticket-system
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/movie_ticket?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.movieticket.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# JWT Configuration
+jwt:
+  secret: movie-ticket-secret-key-2026-very-long-secret
+  expiration: 7200000  # 2 hours in milliseconds
+  refresh-expiration: 604800000  # 7 days in milliseconds
+
+# Seat lock configuration
+seat:
+  lock:
+    timeout: 300  # 5 minutes in seconds
+
+# Order configuration
+order:
+  pay-timeout: 900  # 15 minutes in seconds
